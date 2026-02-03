@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Namrata ❤️</title>
+
+  <style>
+    :root{
+      --pink:#ff2e6d;
+      --bg1:#ff4e88;
+      --bg2:#ff9ecb;
+    }
+
+    *{ box-sizing:border-box; }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Poppins, Arial, sans-serif;
+      background: radial-gradient(circle at top left, var(--bg2), var(--bg1));
+      display: grid;
+      place-items: center;
+    }
+
+    /* Floating hearts */
+    .hearts {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .heart {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      background: rgba(255,255,255,0.85);
+      transform: rotate(45deg);
+      border-radius: 4px;
+      animation: floatUp linear infinite;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: "";
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      background: rgba(255,255,255,0.85);
+      border-radius: 50%;
+    }
+
+    .heart::before { left: -9px; top: 0; }
+    .heart::after { top: -9px; left: 0; }
+
+    @keyframes floatUp {
+      from { transform: translateY(110vh) rotate(45deg); opacity: 0; }
+      10% { opacity: 1; }
+      to { transform: translateY(-30vh) rotate(45deg); opacity: 0; }
+    }
+
+    /* Card */
+    .card {
+      width: min(520px, 92vw);
+      background: rgba(255,255,255,0.95);
+      padding: 34px 26px;
+      border-radius: 26px;
+      box-shadow: 0 20px 55px rgba(0,0,0,0.28);
+      text-align: center;
+      z-index: 2;
+      position: relative;
+    }
+
+    .tag {
+      display:inline-block;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255,46,109,0.1);
+      color: var(--pink);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      margin: 10px 0;
+      color: #1c1c1c;
+    }
+
+    p {
+      color: #4a4a4a;
+      margin-bottom: 18px;
+    }
+
+    .btnRow {
+      position: relative;
+      min-height: 70px;
+      margin-top: 10px;
+    }
+
+    button {
+      padding: 14px 22px;
+      border-radius: 14px;
+      border: none;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    #yesBtn {
+      background: linear-gradient(180deg, #ff4a84, var(--pink));
+      color: white;
+      box-shadow: 0 10px 22px rgba(255,46,109,0.35);
+    }
+
+    /* Floating NO button */
+    @keyframes floatNo {
+      0% { transform: translate(-50%, 0); }
+      50% { transform: translate(-50%, -12px); }
+      100% { transform: translate(-50%, 0); }
+    }
+
+    #noBtn {
+      position: absolute;
+      left: 60%;
+      top: 0;
+      background: #f1f1f1;
+      color: #444;
+      box-shadow: 0 10px 22px rgba(0,0,0,0.12);
+      animation: floatNo 2.5s ease-in-out infinite;
+      touch-action: manipulation;
+    }
+
+    .final {
+      display: none;
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: 18px;
+      background: rgba(255,46,109,0.08);
+      border: 1px dashed rgba(255,46,109,0.35);
+    }
+
+    .final h2 {
+      color: var(--pink);
+      margin-bottom: 8px;
+    }
+
+    canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="hearts" id="hearts"></div>
+<canvas id="confetti"></canvas>
+
+<div class="card" id="card">
+  <div class="tag">💌 Valentine Special</div>
+  <h1>Namrata, will you be my Valentine? 💖</h1>
+  <p>I promise love, laughs & unlimited attention 😌✨</p>
+
+  <div class="btnRow" id="btnRow">
+    <button id="yesBtn">Yes 😍</button>
+    <button id="noBtn">No 🙈</button>
+  </div>
+
+  <div class="final" id="finalBox">
+    <h2>YAAAAY!!! 🥰💞</h2>
+    <p>Happy Valentine’s Namrata ❤️🌹</p>
+    <small>Now screenshot this 😄</small>
+  </div>
+</div>
+
+<script>
+  /* Hearts */
+  const heartsWrap = document.getElementById("hearts");
+  function spawnHeart() {
+    const h = document.createElement("div");
+    h.className = "heart";
+    const size = 10 + Math.random() * 18;
+    h.style.width = size + "px";
+    h.style.height = size + "px";
+    h.style.left = Math.random() * 100 + "vw";
+    h.style.animationDuration = 4 + Math.random() * 6 + "s";
+    heartsWrap.appendChild(h);
+    setTimeout(() => h.remove(), 12000);
+  }
+  setInterval(spawnHeart, 250);
+
+  /* NO button logic */
+  const noBtn = document.getElementById("noBtn");
+  const card = document.getElementById("card");
+
+  function moveNoButton() {
+    const rect = card.getBoundingClientRect();
+    const maxX = rect.width - noBtn.offsetWidth - 20;
+    const maxY = rect.height - noBtn.offsetHeight - 120;
+
+    const x = Math.random() * maxX + 10;
+    const y = Math.random() * maxY + 80;
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+  }
+
+  document.addEventListener("mousemove", (e) => {
+    const r = noBtn.getBoundingClientRect();
+    const d = Math.hypot(
+      e.clientX - (r.left + r.width/2),
+      e.clientY - (r.top + r.height/2)
+    );
+    if (d < 120) moveNoButton();
+  });
+
+  noBtn.addEventListener("touchstart", (e) => {
+    e.preventDefault();
+    moveNoButton();
+  });
+
+  setInterval(moveNoButton, 2200);
+
+  /* Confetti */
+  const canvas = document.getElementById("confetti");
+  const ctx = canvas.getContext("2d");
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener("resize", resize);
+
+  let pieces = [];
+  function fireConfetti() {
+    pieces = [];
+    for(let i=0;i<180;i++){
+      pieces.push({
+        x: innerWidth/2,
+        y: innerHeight/3,
+        vx:(Math.random()-0.5)*10,
+        vy:-Math.random()*10,
+        g:0.2,
+        a:1,
+        s:4+Math.random()*6
+      });
+    }
+    animate();
+  }
+
+  function animate(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    pieces.forEach(p=>{
+      p.vy+=p.g; p.x+=p.vx; p.y+=p.vy; p.a-=0.01;
+      ctx.globalAlpha=p.a;
+      ctx.fillStyle=`hsl(${Math.random()*360},90%,60%)`;
+      ctx.fillRect(p.x,p.y,p.s,p.s);
+    });
+    pieces=pieces.filter(p=>p.a>0);
+    if(pieces.length) requestAnimationFrame(animate);
+  }
+
+  /* YES */
+  document.getElementById("yesBtn").onclick = () => {
+    fireConfetti();
+    document.getElementById("finalBox").style.display = "block";
+    noBtn.style.display = "none";
+    yesBtn.style.display = "none";
+  };
+</script>
+
+</body>
+</html>
